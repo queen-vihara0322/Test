@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Owner Panel</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/admin.js" defer></script>
+</head>
+<body class="admin">
+<main class="wrap">
+
+  <section id="loginView" class="card" hidden>
+    <h2>🔐 Owner Login</h2>
+    <form id="loginForm">
+      <label for="u">Username</label>
+      <input id="u" autocomplete="username" required>
+      <label for="p" style="margin-top:12px">Password</label>
+      <input id="p" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p id="loginErr" class="err" hidden></p>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="topbar"><h2>👑 Owner Panel</h2><div><a class="btn ghost" href="/" target="_blank" rel="noopener">View site</a> <button id="logout" class="btn ghost" type="button">Logout</button></div></div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="settings">Site settings</button>
+      <button role="tab" aria-selected="false" data-tab="sessions">Paired users</button>
+    </div>
+
+    <div id="tab-settings" class="card">
+      <div class="warn">✅ Edits MongoDB එකේ save වෙනවා — redeploy උනත් reset වෙන්නේ නෑ. <code>site.defaults.json</code> export එක optional (fallback defaults විදියට විතරයි).</div>
+      <form id="siteForm" class="grid two"></form>
+      <div class="row">
+        <button id="save" class="btn" type="button">💾 Save</button>
+        <button id="export" class="btn ghost" type="button">⬇️ Export site.defaults.json</button>
+      </div>
+    </div>
+
+    <div id="tab-sessions" class="card" hidden>
+      <p id="sessInfo" class="hint" style="margin-bottom:10px"></p>
+      <table><thead><tr><th>Number</th><th>Status</th><th></th></tr></thead><tbody id="sessBody"></tbody></table>
+      <p id="sessEmpty" class="hint" hidden>තවම කවුරුවත් pair වෙලා නෑ.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

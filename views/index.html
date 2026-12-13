@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{botName}} - WhatsApp Bot Pair</title>
+<meta name="description" content="{{tagline}}">
+<meta name="theme-color" content="#060a14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{botName}}">
+<meta property="og:description" content="{{tagline}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E{{emoji}}%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<style>:root{--accent:{{accent}};--accent2:{{accent2}}}</style>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+
+<aside class="side" id="side" aria-label="Navigation">
+  <div class="sbrand">{{logoSm}}<div><b>{{botName}}</b><small>Cloud WhatsApp Bot</small></div></div>
+  <nav class="snav">
+    <span class="slabel">NAVIGATION</span>
+    <a class="on" href="#pair"><i>🤖</i>WhatsApp Bots</a>
+    <a href="#guide"><i>📘</i>Connection Guide</a>
+    <a href="#commands"><i>📜</i>Commands <em>{{cmdCount}}</em></a>
+    <a href="#owner"><i>👤</i>Owner</a>
+    <a href="https://wa.me/{{ownerNumber}}" target="_blank" rel="noopener noreferrer"><i>💬</i>Contact Us</a>
+  </nav>
+  <div class="sfoot">
+    <div class="themes"><span>Theme</span><div id="themes"></div></div>
+    <a class="btn ghost block" href="/admin">🔐 Owner Login</a>
+  </div>
+</aside>
+
+<div class="main">
+  {{announcement}}
+  <header class="top">
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="side">☰</button>
+    <h2>Queen VIHA</h2>
+    <a class="btn ghost sm" href="/admin">🔐 Login</a>
+  </header>
+
+  <div class="content">
+    <section class="hero" id="top">
+      <div class="avatar">{{logoLg}}<i class="online"></i></div>
+      <div class="hbody">
+        <div class="pills">
+          <span class="pill"><i class="dot"></i>LIVE · FREE CLOUD BOT</span>
+          <span class="pill" id="statPill" hidden></span>
+        </div>
+        <h1>Deploy <span class="grad">{{botName}}</span> WhatsApp Bot</h1>
+        <p class="sub">{{tagline}}</p>
+        <p class="feat"><span>⚡ Pair code එකෙන් connect</span><span>🧩 {{cmdCount}} commands</span><span>🗑️ Anti-Delete</span><span>🆓 Free</span></p>
+      </div>
+      <div class="hbtns">
+        <a class="btn" href="https://wa.me/{{ownerNumber}}" target="_blank" rel="noopener noreferrer">💬 Contact Owner</a>
+        {{channelBtn}}{{groupBtn}}
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel" id="pair" aria-labelledby="pt">
+        <h3 id="pt">🔑 Pair Code Generate කරන්න</h3>
+        {{pairNotice}}
+        <form id="pairForm" novalidate>
+          <label for="num">WhatsApp Phone Number</label>
+          <input id="num" name="number" type="tel" inputmode="numeric" autocomplete="tel" placeholder="e.g. 94771234567 (country code එක්ක)" maxlength="16" required>
+          <div class="chips"><span>Country Shortcuts:</span>
+            <button type="button" class="chip" data-cc="94">LK +94</button>
+            <button type="button" class="chip" data-cc="1">US +1</button>
+            <button type="button" class="chip" data-cc="91">IN +91</button>
+            <button type="button" class="chip" data-cc="44">GB +44</button>
+          </div>
+          <label class="agree"><input type="checkbox" id="agree"><span>මේක මගේම WhatsApp number එකක් බවත්, bot එකට link කරන්න එකඟ බවත් තහවුරු කරනවා.</span></label>
+          <button id="btn" class="btn block" type="submit" {{pairDisabled}}>🔑 Generate Pair Code</button>
+        </form>
+        <p id="err" class="err" role="alert" hidden></p>
+
+        <div id="codeBox" class="codebox" hidden aria-live="polite">
+          <small>ඔයාගේ Pairing Code</small>
+          <div id="code" class="code">----</div>
+          <button id="copy" class="btn ghost sm" type="button">📋 Copy</button>
+          <p class="hint">WhatsApp → Linked Devices → Link with phone number → මේ code එක ඇතුල් කරන්න. ඉක්මනින් කරන්න, code එක ටික වෙලාවකින් expire වෙනවා.</p>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="panel" id="guide" aria-labelledby="gt">
+          <h3 id="gt">⌨️ 4-Step Connection Guide</h3>
+          <ol class="steps">
+            <li><i>1</i><div><b>Number එක ඇතුල් කරන්න</b><small>Country code එක්ක, + හෝ space නැතුව</small></div></li>
+            <li><i>2</i><div><b>Pair code එක generate කරලා copy කරන්න</b><small>අකුරු 8ක code එකක්</small></div></li>
+            <li><i>3</i><div><b>WhatsApp → Linked Devices → Link a Device</b><small>iOS / Android / WhatsApp Web</small></div></li>
+            <li><i>4</i><div><b>Pair code එක ඇතුල් කරන්න - bot connect!</b><small>Apps install කරන්න ඕනේ නෑ</small></div></li>
+          </ol>
+        </section>
+
+        <section class="panel owner" id="owner" aria-labelledby="ot">
+          <h3 id="ot">👤 Owner</h3>
+          <p class="oname">{{ownerName}}</p>
+          <p class="onum">+{{ownerNumber}}</p>
+          <p class="hint">{{ownerNote}}</p>
+          <a class="btn block" href="https://wa.me/{{ownerNumber}}" target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" id="commands" aria-labelledby="ct">
+      <div class="chead">
+        <h3 id="ct">📜 Commands <em>{{cmdCount}}</em></h3>
+        <input id="cmdSearch" type="search" placeholder="Search commands..." aria-label="Search commands">
+      </div>
+      {{commandsHtml}}
+      <p class="hint" id="cmdEmpty" hidden>Command එකක් හම්බවුනේ නෑ.</p>
+    </section>
+
+    <footer class="foot">{{footer}}</footer>
+  </div>
+</div>
+</body>
+</html>
