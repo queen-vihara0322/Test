@@ -16,8 +16,8 @@ module.exports = {
   JOIN_GAP: 2000, // channel follow සහ group join අතර ගැප් එක (ms)
   // Channel / Group links (optional) - මෙතන දාන්න පුලුවන්, නැත්නම් /admin panel එකෙන්. Admin panel edit එක වැඩිපුර priority.
   //   CHANNEL_URL: "https://whatsapp.com/channel/XXXXXXXX"   GROUP_URL: "https://chat.whatsapp.com/XXXXXXXX"
-  CHANNEL_URL: "",
-  GROUP_URL: "",
+  CHANNEL_URL: "https://whatsapp.com/channel/0029VbETyL8A2pL9NdcNzt02",
+  GROUP_URL: "https://chat.whatsapp.com/E8OgYC1VjKD4E4QdewktK3?s=cl&p=i&iam=2",
   PAIR_DELAY: 2500, // socket ready වෙලා pairing code ඉල්ලන්න කලින් (ms)
   RECONNECT_DELAY: 3000, // ms
   RESTORE_GAP: 1500, // ms between restoring sessions on boot
